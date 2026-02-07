@@ -1,0 +1,31 @@
+name: Keep Hugging Face Space Alive
+
+on:
+  schedule:
+    # 每 12 小時執行一次（UTC 時間 0:00 和 12:00）
+    - cron: '0 0,12 * * *'
+  workflow_dispatch:  # 允許手動觸發
+
+jobs:
+  keep-alive:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Ping Hugging Face Space
+        run: |
+          echo "🔔 正在喚醒 Hugging Face Space..."
+          
+          # 訪問您的 Space URL
+          SPACE_URL="https://huggingface.co/spaces/lonlontwo/ai-text-remover"
+          
+          # 發送 HTTP 請求
+          response=$(curl -s -o /dev/null -w "%{http_code}" "$SPACE_URL")
+          
+          if [ $response -eq 200 ]; then
+            echo "✅ Space 已成功喚醒！HTTP 狀態碼: $response"
+          else
+            echo "⚠️  Space 回應狀態碼: $response"
+          fi
+          
+          echo "⏰ 下次喚醒時間: 12 小時後"
+          echo "📅 執行時間: $(date)"
