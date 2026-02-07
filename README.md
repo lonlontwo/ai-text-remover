@@ -1,3 +1,14 @@
+---
+title: AI 魔法去字機
+emoji: ✨
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+sdk_version: "4.0.0"
+app_file: app.py
+pinned: false
+---
+
 # ✨ AI 魔法去字機
 
 專業級圖像去字與修復工具，採用 PaddleOCR 與 LaMa 技術
